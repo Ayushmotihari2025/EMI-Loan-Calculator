@@ -1,0 +1,253 @@
+/*
+ * components.css
+ * OWNER: Member 2 (Components, Props, Lists, Layout and Styling)
+ * Result cards, loan summary, repayment table and comparison view.
+ */
+
+/* ----- Result cards ----- */
+.result-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.result-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.result-label {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.result-value {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* The main EMI card stands out with a green background */
+.result-card-main {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.result-card-main .result-label {
+  color: var(--color-on-primary); /* fully opaque so it stays readable in both themes */
+}
+
+/* ----- Loan summary ----- */
+.summary-list {
+  margin: 0;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-row dt {
+  color: var(--color-muted);
+}
+
+.summary-row dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----- Tables ----- */
+.table-wrapper {
+  overflow: auto;
+  max-height: 30rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.table-wrapper:focus-visible {
+  outline: 3px solid var(--color-primary-soft);
+}
+
+.schedule-table,
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule-table {
+  min-width: 640px;
+}
+
+.schedule-table th,
+.schedule-table td,
+.comparison-table th,
+.comparison-table td {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Header row stays visible while scrolling */
+.schedule-table thead th,
+.comparison-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--color-primary-soft);
+  color: var(--color-accent-text);
+  font-weight: 600;
+  z-index: 1;
+}
+
+/* Numbers are right-aligned so digits line up */
+.schedule-table th,
+.schedule-table td {
+  text-align: right;
+}
+
+.schedule-table th:first-child,
+.schedule-table td:first-child {
+  text-align: center;
+}
+
+.schedule-table tbody tr:nth-child(even) {
+  background: var(--color-zebra);
+}
+
+.schedule-table tbody tr:hover {
+  background: var(--color-primary-soft);
+}
+
+/* ----- Comparison ----- */
+.verdict {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-accent-text);
+  background: var(--color-primary-soft);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.comparison-table th,
+.comparison-table td {
+  text-align: right;
+}
+
+.comparison-table th:first-child,
+.comparison-table td:first-child {
+  text-align: left;
+}
+
+.comparison-table tbody th {
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.comparison-table .better-value {
+  background: var(--color-primary-soft);
+  color: var(--color-accent-text);
+  font-weight: 700;
+}
+
+.comparison .card-note {
+  margin-top: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+
+/* ----- Phone ----- */
+@media (max-width: 640px) {
+  .result-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-row {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .summary-row dd {
+    text-align: left;
+  }
+
+  .schedule-table,
+  .comparison-table {
+    font-size: 0.85rem;
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: 0.5rem 0.55rem;
+  }
+}
+
+/* ----- PDF report bar (DownloadReportButton) ----- */
+.results-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.results-toolbar-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.results-toolbar-text span {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* The shared green button, sized to its content and with an icon */
+.btn-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0;
+  padding: 0 1.1rem;
+}
+
+.btn-inline:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.report-error {
+  flex-basis: 100%;
+  font-size: 0.9rem;
+  color: var(--color-error);
+}
+
+@media (max-width: 640px) {
+  .results-toolbar .btn-inline {
+    width: 100%;
+  }
+}

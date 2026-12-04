@@ -1,0 +1,145 @@
+/*
+ * global.css
+ * OWNER: Member 2 (Components, Props, Lists, Layout and Styling)
+ * Colours, fonts and base styles used by the whole project.
+ * Change a colour here and it changes everywhere.
+ *
+ * THEMES
+ *   :root                     = light theme (default)
+ *   :root[data-theme="dark"]  = dark theme
+ * The data-theme attribute on <html> is set by index.html (before the page
+ * paints, so there is no flash) and by ThemeContext.jsx when the user
+ * presses the sun / moon toggle. Every component only uses the variables
+ * below, so both themes apply to every page automatically.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Colours: warm paper background with deep green accents */
+  --color-bg: #f3efe6;
+  --color-surface: #fffdf8;
+  --color-border: #ddd5c3;
+  --color-border-strong: #bfb69f;
+  --color-text: #26302b;
+  --color-muted: #686f64;
+
+  --color-primary: #1f5c4d;
+  --color-primary-dark: #164236; /* button hover */
+  --color-primary-soft: #d6e6df;
+  --color-on-primary: #ffffff; /* text on top of the primary colour */
+  --color-accent-text: #164236; /* green text on a soft / light background */
+
+  --color-navbar-bg: #1f5c4d;
+  --color-zebra: #f8f5ec; /* every second table row */
+
+  --color-error: #a82a22;
+  --color-error-soft: #fbeceb;
+  --color-success: #1f5c4d;
+  --color-success-soft: #d6e6df;
+
+  --radius: 6px;
+
+  /* Fonts: serif for headings and big numbers, system sans for the rest */
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark; /* dark scrollbars and dropdown menus */
+
+  --color-bg: #121b18;
+  --color-surface: #1a2622;
+  --color-border: #2c3b36;
+  --color-border-strong: #4a5c55;
+  --color-text: #e6ebe8;
+  --color-muted: #9fada6;
+
+  --color-primary: #26765f;
+  --color-primary-dark: #1e6350;
+  --color-primary-soft: #1f3a33;
+  --color-on-primary: #ffffff;
+  --color-accent-text: #8fd6c1;
+
+  --color-navbar-bg: #0e1815;
+  --color-zebra: #1f2d28;
+
+  --color-error: #ff9a91;
+  --color-error-soft: #3a1f1d;
+  --color-success: #8fd6c1;
+  --color-success-soft: #1f3a33;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* Subtle colour fade when the theme is switched */
+body,
+.card,
+.navbar,
+.result-card,
+.schedule-table td,
+.comparison-table td,
+.comparison-table th {
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .card,
+  .navbar,
+  .result-card,
+  .schedule-table td,
+  .comparison-table td,
+  .comparison-table th {
+    transition: none;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* The white panel used for forms, tables and summaries */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.card-note {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin-bottom: 0.75rem;
+}
+
+.empty-message {
+  color: var(--color-muted);
+}

@@ -1,0 +1,298 @@
+/*
+ * layout.css
+ * OWNER: Member 2 (Components, Props, Lists, Layout and Styling)
+ * Navbar, page layout and the responsive (mobile / desktop) rules.
+ */
+
+/* ----- Navbar ----- */
+.navbar {
+  background: var(--color-navbar-bg);
+  color: #fff;
+}
+
+:root[data-theme="dark"] .navbar {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navbar-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.navbar-subtitle {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.nav-button {
+  font: inherit;
+  font-size: 0.95rem;
+  color: #fff;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.nav-active {
+  background: var(--color-surface);
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+
+.nav-active:hover {
+  background: var(--color-surface);
+}
+
+/* Right side of the navbar: theme toggle, user name, logout */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navbar-user {
+  font-size: 0.9rem;
+  max-width: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logout-button {
+  font: inherit;
+  font-size: 0.9rem;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.logout-button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.logout-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ----- Theme toggle (sun / moon switch) ----- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.theme-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  opacity: 0.75;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+/* The icon of the theme that is currently ON */
+.theme-icon-active {
+  background: #fff;
+  color: #164236;
+  opacity: 1;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* On the login / register pages the toggle sits on the page, not on the green bar */
+.auth-header .theme-toggle {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+}
+
+.auth-header .theme-icon-active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.auth-header .theme-toggle:focus-visible {
+  outline-color: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon,
+  .logout-button {
+    transition: none;
+  }
+}
+
+/* ----- Page ----- */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3rem;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.3rem;
+}
+
+.page-header p {
+  color: var(--color-muted);
+}
+
+/* Calculator page: form on the left, results on the right */
+.calc-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Grid children must be allowed to shrink, otherwise an input's default
+   width can push the whole page wider than a phone screen. */
+.calc-layout > *,
+.compare-forms > * {
+  min-width: 0;
+}
+
+.results-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0; /* stops wide tables from stretching the page */
+  animation: fade-in 0.3s ease;
+}
+
+/* Compare page: two forms side by side, comparison below */
+.compare-forms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 1.5rem;
+}
+
+.comparison {
+  animation: fade-in 0.3s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ----- Tablet and below ----- */
+@media (max-width: 860px) {
+  .calc-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Phone ----- */
+@media (max-width: 860px) {
+  /* Row 1: project name (left) + toggle / user / logout (right).
+     Row 2: the two page buttons across the full width. */
+  .navbar-inner {
+    flex-wrap: wrap;
+  }
+
+  .navbar-actions {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .navbar-links {
+    order: 3;
+    width: 100%;
+  }
+
+  .nav-button {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar-user {
+    display: none; /* no room for the name on a phone, Logout stays */
+  }
+
+  .page {
+    padding: 1.25rem 0.9rem 2.5rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .compare-forms {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results-column,
+  .comparison {
+    animation: none;
+  }
+}
